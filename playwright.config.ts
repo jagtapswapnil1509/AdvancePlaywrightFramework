@@ -11,9 +11,37 @@ import { defineConfig, devices } from '@playwright/test';
 /**
  * See https://playwright.dev/docs/test-configuration.
  */
+
+function resolveBaseURL(): string {
+  if (process.env.BASE_URL) return process.env.BASE_URL;
+  const env = (process.env.TTA_ENV || 'qa').toLowerCase();
+  switch (env) {
+    case 'api':
+      return process.env.API_BASE_URL || 'https://restful-booker.herokuapp.com';
+    case 'dev':
+    case 'local':
+      return process.env.DEV_BASE_URL || 'http://localhost:3000';
+    case 'stg':
+    case 'stage':
+    case 'staging':
+      return process.env.STG_BASE_URL || 'https://stage.thetestingacademy.com';
+    case 'prod':
+    case 'production':
+      return process.env.PROD_BASE_URL || 'https://app.thetestingacademy.com';
+    case 'qa':
+    default:
+      return process.env.QA_BASE_URL || 'https://app.thetestingacademy.com';
+  }
+
+}
+
 export default defineConfig({
   testDir: './src/tests',
   /* Run tests in files in parallel */
+  timeout: 60_000,
+  expect: {
+    timeout: 10_000,
+  },
   fullyParallel: true,
   /* Fail the build on CI if you accidentally left test.only in the source code. */
   forbidOnly: !!process.env.CI,
@@ -22,14 +50,19 @@ export default defineConfig({
   /* Opt out of parallel tests on CI. */
   workers: process.env.CI ? 1 : undefined,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
-  reporter: 'html',
+  reporter: [
+    ['html'],
+    ['list']
+  ],
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Base URL to use in actions like `await page.goto('')`. */
-    // baseURL: 'http://localhost:3000',
+    baseURL: resolveBaseURL(),
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: 'on-first-retry',
+    screenshot: 'only-on-failure',
+    video: 'on',
   },
 
   /* Configure projects for major browsers */

@@ -1,0 +1,201 @@
+# 🎭 Advance Playwright Framework
+
+A production-ready Playwright test automation framework built for [The Testing Academy](https://thetestingacademy.com), featuring a Page Object Model architecture, Winston-based logging, Faker-backed test data generation, and a custom live-updating HTML reporter.
+
+---
+
+## 📂 Project Structure
+
+```
+AdvancePlaywrightFramework/
+├── playwright.config.ts          # Master config — reporters, timeouts, base URL, projects
+├── tsconfig.json                 # TypeScript config with @pages/*, @utils/* path aliases
+├── package.json
+│
+├── src/
+│   ├── pages/                    # Page Object Model (POM)
+│   │   ├── BasePage.ts           # Abstract base — provides page, el, log
+│   │   ├── LoginPage.ts          # TTACart login screen
+│   │   ├── InventoryPage.ts      # Product listing page
+│   │   ├── ItemDetailPage.ts     # Individual item view
+│   │   ├── CartPage.ts           # Shopping cart
+│   │   ├── CheckoutStepOnePage.ts # Checkout — contact info
+│   │   ├── CheckoutStepTwoPage.ts # Checkout — review & payment
+│   │   └── CheckoutCompletePage.ts # Order confirmation
+│   │
+│   ├── tests/                    # Test specs
+│   │   └── login.spec.ts         # Login flow test (valid credentials, @p0)
+│   │
+│   ├── utils/                    # Shared utilities
+│   │   ├── logger.ts             # Winston logger — console + file, scoped child loggers
+│   │   ├── UtilElementLocator.ts # Playwright action wrapper — click, fill, getText with logging
+│   │   ├── DataGenerator.ts      # Faker.js data — credentials, checkout customers, profiles
+│   │   └── CustomReporter.ts     # TTA custom HTML reporter — live refresh, tabs, filters, history
+│   │
+│   ├── api/                      # API test helpers (future)
+│   ├── config/                   # Environment configs (future)
+│   ├── fixtures/                 # Test fixtures (future)
+│   └── testdata/                 # Static test data (future)
+│
+├── tta-report/                   # Generated TTA custom reports (auto-created)
+├── logs/                         # Winston log output — combined.log
+└── reports/                      # Build snapshots for flaky analysis
+```
+
+---
+
+## 🚀 Quick Start
+
+```bash
+# Install dependencies
+npm install
+
+# Install Playwright browsers
+npx playwright install
+
+# Run all tests
+npx playwright test
+
+# Run a specific test in headed mode
+npx playwright test src/tests/login.spec.ts --headed
+
+# Run with a different environment
+TTA_ENV=stg npx playwright test
+```
+
+---
+
+## ⚙️ Configuration
+
+### Environments
+
+Set `TTA_ENV` to switch target URL:
+
+| `TTA_ENV` | Default URL |
+|---|---|
+| `qa` (default) | `https://app.thetestingacademy.com` |
+| `stg` / `staging` | `https://stage.thetestingacademy.com` |
+| `prod` | `https://app.thetestingacademy.com` |
+| `dev` / `local` | `http://localhost:3000` |
+| `api` | `https://restful-booker.herokuapp.com` |
+
+Override any URL with `BASE_URL`, `QA_BASE_URL`, `STG_BASE_URL`, etc.
+
+### Logging
+
+Controlled by `LOG_LEVEL` (default `info`). Set to `debug` for verbose element-level logs:
+
+```bash
+LOG_LEVEL=debug npx playwright test
+```
+
+Logs write to **console** (colorized) and **`logs/combined.log`** (plain text).
+
+---
+
+## 🧱 Architecture
+
+The framework follows a **3-tier Page Object Model**:
+
+```
+Test (login.spec.ts)
+  │
+  ├── LoginPage (page object)
+  │     └── BasePage (abstract)
+  │           ├── UtilElementLocator  ← wraps every Playwright action with logging + 15s timeout
+  │           └── Logger              ← scoped Winston child logger
+  │
+  └── Logger (direct)                ← scoped to 'login.spec'
+```
+
+### BasePage
+
+Every page object extends `BasePage`, which provides three built-in capabilities:
+- **`this.page`** — raw Playwright `Page` handle
+- **`this.el`** — `UtilElementLocator`, a thin wrapper around `click`, `fill`, `getText`, etc. that logs every action and uses a 15s default timeout
+- **`this.log`** — a Winston child logger tagged with the page class name
+
+### Logging preserves context
+
+Every log line carries a `[scope]` tag so you know exactly where it came from:
+
+```
+2026-08-12 16:34:13 [info] [login.spec] Opening the login page
+2026-08-12 16:34:13 [info] [LoginPage] Open Login Page
+2026-08-12 16:34:14 [info] [login.spec] Loggin in as standard user
+2026-08-12 16:34:14 [info] [LoginPage] loginAs standard_user
+```
+
+### Path Aliases
+
+`tsconfig.json` maps clean imports — no `../../` paths:
+
+```typescript
+import { LoginPage } from '@pages/LoginPage';
+import { createLogger } from '@utils/logger';
+```
+
+---
+
+## 📊 Custom TTA Reporter
+
+The framework includes a custom HTML reporter (`CustomReporter.ts`) that:
+
+- **Updates live** during test execution (5-second auto-refresh)
+- **Console output** shows every step with ✅/❌ status and duration
+- **Tabbed reports**: Test Results | AI Data | AI Verdict | Flaky
+- **Filters** by status (passed/failed/skipped) and priority (P0, P1, smoke)
+- **Expandable test details** with steps, console logs, screenshots, video, and trace links
+- **History page** cataloging all past runs
+- **Screenshot modal** viewer
+- **AI analysis tabs** (RCA verdicts & flaky detection — scaffolded, requires LLM API key)
+
+Reports are generated in `tta-report/`:
+- `report_{runId}.html` — full report per run
+- `index.html` — redirects to the latest
+- `history.html` — all historical reports
+
+The reporter runs alongside Playwright's built-in HTML and list reporters.
+
+---
+
+## 🧪 Running Tests
+
+```bash
+# All tests
+npx playwright test
+
+# Single file, headed
+npx playwright test src/tests/login.spec.ts --headed
+
+# Debug mode (step through)
+npx playwright test --debug
+
+# With verbose log output
+LOG_LEVEL=debug npx playwright test
+
+# CI mode
+CI=true npx playwright test
+```
+
+---
+
+## 📦 Dependencies
+
+| Package | Purpose |
+|---|---|
+| `@playwright/test` | Test runner + assertions |
+| `winston` | Structured logging |
+| `@faker-js/faker` | Test data generation |
+| `dotenv` | Environment variable loading |
+| `ajv` + `ajv-formats` | JSON schema validation |
+| `xlsx` | Excel file parsing |
+| `csv-parse` | CSV file parsing |
+| `jsonpath-plus` | JSONPath queries |
+| `allure-playwright` | Allure reporting integration |
+
+---
+
+## 📄 License
+
+ISC

@@ -1,0 +1,2 @@
+- Prefers commenting out code that depends on missing/unresolved modules (with inline stubs if needed) rather than creating separate placeholder module files just to satisfy the compiler. Confidence: 0.6
+- Prefers detailed, flow-based architectural explanations that trace through each file's role and interconnections rather than brief summaries — explicitly asks for "each file, what its reference is, and how it is going to be used." Confidence: 0.7

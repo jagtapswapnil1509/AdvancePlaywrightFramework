@@ -1,0 +1,10 @@
+2026-08-12 16:32:09 [info] [login.spec] Opening the login page
+2026-08-12 16:32:09 [info] [LoginPage] Open Login Page
+2026-08-12 16:32:12 [info] [login.spec] Loggin in as standard user
+2026-08-12 16:32:12 [info] [LoginPage] loginAs standard_user
+2026-08-12 16:32:12 [info] [login.spec] asserting login form is hidden after login
+2026-08-12 16:34:13 [info] [login.spec] Opening the login page
+2026-08-12 16:34:13 [info] [LoginPage] Open Login Page
+2026-08-12 16:34:14 [info] [login.spec] Loggin in as standard user
+2026-08-12 16:34:14 [info] [LoginPage] loginAs standard_user
+2026-08-12 16:34:14 [info] [login.spec] asserting login form is hidden after login

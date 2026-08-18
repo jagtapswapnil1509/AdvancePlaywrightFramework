@@ -27,8 +27,8 @@ interface RcaVerdict { severity: string; priority: string; rootCause: string; fi
 interface FlakyResult { flaky: string[]; counts: { flaky: number; failing: number; total: number }; summary?: string; }
 interface BuildSummary { runId: string; tests: Record<string, string>; }
 function hasApiKey(): boolean { return false; }
-async function analyzeFailure(_input: unknown): Promise<RcaVerdict> { throw new Error('AI agent not implemented'); }
-async function analyzeFlaky(_prev: BuildSummary, _curr: BuildSummary, _hasKey: boolean): Promise<FlakyResult> { throw new Error('AI agent not implemented'); }
+async function analyzeFailure(_input: unknown): Promise<RcaVerdict> { return { severity: 'unknown', priority: 'low', rootCause: 'AI agent not implemented', fixes: [] }; }
+async function analyzeFlaky(_prev: BuildSummary, _curr: BuildSummary, _hasKey: boolean): Promise<FlakyResult> { return { flaky: [], counts: { flaky: 0, failing: 0, total: 0 } }; }
 
 export interface StepData {
     title: string;

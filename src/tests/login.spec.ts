@@ -15,7 +15,7 @@ test.describe('TTA Cart - login',() =>{
         });
     });
 
-    test('login with valid credentails @p0',async ({page})=>{
+    test('login with valid credentials @p0',async ({page})=>{
 
         await test.step('Login as standard user',async()=>{
             log.info('Loggin in as standard user');

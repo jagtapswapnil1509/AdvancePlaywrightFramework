@@ -1,2 +1,6 @@
 - Prefers commenting out code that depends on missing/unresolved modules (with inline stubs if needed) rather than creating separate placeholder module files just to satisfy the compiler. Confidence: 0.6
 - Prefers detailed, flow-based architectural explanations that trace through each file's role and interconnections rather than brief summaries — explicitly asks for "each file, what its reference is, and how it is going to be used." Confidence: 0.7
+- Expects completed fixes to be committed and pushed to the remote repository (git) rather than left as uncommitted or unpushed edits — explicitly asks to "commit to push the code into my repository" and "do all code commit and push the code into main repository." Confidence: 0.9
+- Prefers technical documentation/answers to include concrete, runnable examples (e.g., "give me all the levels it supports, with proper examples if possible"). Confidence: 0.6
+- Names knowledge-base documentation files with a "KB" prefix (e.g., "KBlogger.md"). Confidence: 0.5
+- Expects the parent README to be updated to reference newly added documentation files (e.g., linking KBlogger.md from the README's Logging section). Confidence: 0.6

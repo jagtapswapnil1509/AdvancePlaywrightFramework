@@ -8,3 +8,48 @@
 2026-08-12 16:34:14 [info] [login.spec] Loggin in as standard user
 2026-08-12 16:34:14 [info] [LoginPage] loginAs standard_user
 2026-08-12 16:34:14 [info] [login.spec] asserting login form is hidden after login
+2026-08-18 19:39:20 [info] [login.spec] Opening the login page
+2026-08-18 19:39:20 [info] [LoginPage] Open Login Page
+2026-08-18 19:39:20 [info] [login.spec] Loggin in as standard user
+2026-08-18 19:39:20 [info] [LoginPage] loginAs standard_user
+2026-08-18 19:39:21 [info] [login.spec] asserting login form is hidden after login
+2026-08-18 19:40:34 [info] [login.spec] Opening the login page
+2026-08-18 19:40:34 [info] [LoginPage] Open Login Page
+2026-08-18 19:40:35 [info] [login.spec] Loggin in as standard user
+2026-08-18 19:40:35 [info] [LoginPage] loginAs standard_user
+2026-08-18 19:40:35 [info] [login.spec] asserting login form is hidden after login
+2026-08-18 19:50:30 [info] [login.spec] Opening the login page
+2026-08-18 19:50:30 [info] [LoginPage] Open Login Page
+2026-08-18 19:50:32 [info] [login.spec] Loggin in as standard user
+2026-08-18 19:50:32 [info] [LoginPage] loginAs standard_user
+2026-08-18 19:50:32 [info] [login.spec] asserting login form is hidden after login
+2026-08-18 19:54:10 [info] [login.spec] Opening the login page
+2026-08-18 19:54:10 [info] [LoginPage] Open Login Page
+2026-08-18 19:54:10 [info] [login.spec] Loggin in as standard user
+2026-08-18 19:54:10 [info] [LoginPage] loginAs standard_user
+2026-08-18 19:54:10 [info] [login.spec] asserting login form is hidden after login
+2026-08-18 20:02:21 [info] [login.spec] Opening the login page
+2026-08-18 20:02:21 [info] [LoginPage] Open Login Page
+2026-08-18 20:02:22 [info] [login.spec] Loggin in as standard user
+2026-08-18 20:02:22 [info] [LoginPage] loginAs standard_user
+2026-08-18 20:02:22 [info] [login.spec] asserting login form is hidden after login
+2026-08-18 20:03:14 [info] [login.spec] Opening the login page
+2026-08-18 20:03:14 [info] [LoginPage] Open Login Page
+2026-08-18 20:03:14 [info] [login.spec] Loggin in as standard user
+2026-08-18 20:03:14 [info] [LoginPage] loginAs standard_user
+2026-08-18 20:03:14 [info] [login.spec] asserting login form is hidden after login
+2026-08-18 20:03:55 [info] [login.spec] Opening the login page
+2026-08-18 20:03:55 [info] [LoginPage] Open Login Page
+2026-08-18 20:03:55 [info] [login.spec] Loggin in as standard user
+2026-08-18 20:03:55 [info] [LoginPage] loginAs standard_user
+2026-08-18 20:03:55 [info] [login.spec] asserting login form is hidden after login
+2026-08-18 20:06:31 [info] [login.spec] Opening the login page
+2026-08-18 20:06:31 [info] [LoginPage] Open Login Page
+2026-08-18 20:06:31 [info] [login.spec] Loggin in as standard user
+2026-08-18 20:06:31 [info] [LoginPage] loginAs standard_user
+2026-08-18 20:06:31 [info] [login.spec] asserting login form is hidden after login
+2026-08-18 21:35:10 [info] [login.spec] Opening the login page
+2026-08-18 21:35:10 [info] [LoginPage] Open Login Page
+2026-08-18 21:35:11 [info] [login.spec] Loggin in as standard user
+2026-08-18 21:35:11 [info] [LoginPage] loginAs standard_user
+2026-08-18 21:35:11 [info] [login.spec] asserting login form is hidden after login

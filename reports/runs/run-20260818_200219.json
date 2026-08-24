@@ -1,0 +1,6 @@
+{
+  "runId": "20260818_200219",
+  "tests": {
+    "chromium › login.spec.ts › TTA Cart - login › login with valid credentails @p0": "passed"
+  }
+}

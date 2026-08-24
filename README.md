@@ -91,6 +91,8 @@ LOG_LEVEL=debug npx playwright test
 
 Logs write to **console** (colorized) and **`logs/combined.log`** (plain text).
 
+See [KBlogger.md](./KBlogger.md) for the full list of supported log levels, examples, and output destinations.
+
 ---
 
 ## 🧱 Architecture

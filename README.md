@@ -24,18 +24,25 @@ AdvancePlaywrightFramework/
 │   │   └── CheckoutCompletePage.ts # Order confirmation
 │   │
 │   ├── tests/                    # Test specs
-│   │   └── login.spec.ts         # Login flow test (valid credentials, @p0)
+│   │   ├── Login/
+│   │   │   └── login.spec.ts     # Login flow test (valid credentials, @p0)
+│   │   └── End2End/
+│   │       └── e2e_checkout.spec.ts  # Full checkout flow (cart → checkout → complete)
 │   │
 │   ├── utils/                    # Shared utilities
 │   │   ├── logger.ts             # Winston logger — console + file, scoped child loggers
 │   │   ├── UtilElementLocator.ts # Playwright action wrapper — click, fill, getText with logging
 │   │   ├── DataGenerator.ts      # Faker.js data — credentials, checkout customers, profiles
+│   │   ├── visualStep.ts         # Screenshot-capturing step wrapper (opt-in via env)
 │   │   └── CustomReporter.ts     # TTA custom HTML reporter — live refresh, tabs, filters, history
 │   │
 │   ├── api/                      # API test helpers (future)
-│   ├── config/                   # Environment configs (future)
-│   ├── fixtures/                 # Test fixtures (future)
-│   └── testdata/                 # Static test data (future)
+│   ├── config/                   # Environment-driven config
+│   │   └── credentials.ts        # Login credentials resolved from env vars (with defaults)
+│   ├── fixtures/                 # Playwright test fixtures
+│   │   └── test-base.ts          # Custom `test` pre-wired with all Page Objects
+│   └── testdata/                 # Static test data
+│       └── logintestdata.json    # Standard + edge-case users for the TTACart demo
 │
 ├── tta-report/                   # Generated TTA custom reports (auto-created)
 ├── logs/                         # Winston log output — combined.log
@@ -57,7 +64,7 @@ npx playwright install
 npx playwright test
 
 # Run a specific test in headed mode
-npx playwright test src/tests/login.spec.ts --headed
+npx playwright test src/tests/Login/login.spec.ts --headed
 
 # Run with a different environment
 TTA_ENV=stg npx playwright test
@@ -80,6 +87,22 @@ Set `TTA_ENV` to switch target URL:
 | `api` | `https://restful-booker.herokuapp.com` |
 
 Override any URL with `BASE_URL`, `QA_BASE_URL`, `STG_BASE_URL`, etc.
+
+### Credentials
+
+Login credentials come from environment variables, falling back to the TTACart demo defaults:
+
+| Env var | Default |
+|---|---|
+| `STANDARD_USER` | `standard_user` |
+| `TTA_SECRET` | `tta_secret` |
+
+```bash
+# Run against custom credentials
+STANDARD_USER=my_user TTA_SECRET=my_secret npx playwright test
+```
+
+The resolved values live in `src/config/credentials.ts`; the full user set (including `locked_out_user`, `problem_user`, `performance_glitch_user`, `error_user`, and `visual_user`) is defined in `src/testdata/logintestdata.json`.
 
 ### Logging
 
@@ -117,6 +140,45 @@ Every page object extends `BasePage`, which provides three built-in capabilities
 - **`this.el`** — `UtilElementLocator`, a thin wrapper around `click`, `fill`, `getText`, etc. that logs every action and uses a 15s default timeout
 - **`this.log`** — a Winston child logger tagged with the page class name
 
+### Test fixtures
+
+Instead of constructing page objects by hand in each spec, import the pre-wired `test` from `@fixtures/test-base` and request the page you need:
+
+```typescript
+import { test, expect } from '@fixtures/test-base';
+
+test('add to cart', async ({ inventoryPage, cartPage }) => {
+    await inventoryPage.open();
+    await inventoryPage.addToCart('tta-bike-light');
+    await cartPage.open();
+    expect(await cartPage.rowCount()).toBe(1);
+});
+```
+
+Available fixtures include all seven Page Objects plus reusable application states:
+
+| Fixture | Description |
+|---|---|
+| `loginPage` … `checkoutCompletePage` | Constructed Page Objects, handed over without navigating |
+| `invalidLogin` | Logs in as the locked-out user and asserts the error is shown |
+| `validLogin` | Logs in as the standard user and waits for the login form to hide |
+| `loginWithInventory` | Depends on `validLogin` and asserts the inventory page is loaded |
+| `loginWithSelectedItem` | Depends on `loginWithInventory` and adds one item to the cart |
+
+The standard and locked-out credentials used by these state fixtures are pulled from `src/testdata/logintestdata.json`.
+
+### Visual steps
+
+`visualStep(page, title, body)` behaves like `test.step`, but when `ATTACH_SCREENSHOTS=true` it also captures a screenshot at the end of the step and attaches it to the TTA report:
+
+```typescript
+import { visualStep } from '@utils/visualStep';
+
+await visualStep(page, 'Add one item to the cart', async () => {
+    await inventoryPage.addToCart('tta-bike-light');
+});
+```
+
 ### Logging preserves context
 
 Every log line carries a `[scope]` tag so you know exactly where it came from:
@@ -135,6 +197,9 @@ Every log line carries a `[scope]` tag so you know exactly where it came from:
 ```typescript
 import { LoginPage } from '@pages/LoginPage';
 import { createLogger } from '@utils/logger';
+import { test } from '@fixtures/test-base';
+import { credentials } from '@config/credentials';
+import loginTestData from '@testdata/logintestdata.json';
 ```
 
 ---
@@ -168,7 +233,10 @@ The reporter runs alongside Playwright's built-in HTML and list reporters.
 npx playwright test
 
 # Single file, headed
-npx playwright test src/tests/login.spec.ts --headed
+npx playwright test src/tests/Login/login.spec.ts --headed
+
+# Full end-to-end checkout flow, headed
+npx playwright test src/tests/End2End/e2e_checkout.spec.ts --headed
 
 # Debug mode (step through)
 npx playwright test --debug

@@ -17,18 +17,9 @@ import {
 } from '@playwright/test/reporter';
 import * as fs from 'fs';
 import * as path from 'path';
-// AI modules not yet implemented — uncomment when ready:
-// import { analyzeFailure, type RcaVerdict } from '../ai/agents/rcaAgent';
-// import { analyzeFlaky, type BuildSummary, type FlakyResult } from '../ai/agents/flakyAnalyzer';
-// import { hasApiKey } from '../ai/config/providers';
-
-// Temporary type stubs while AI modules are commented out.
-interface RcaVerdict { severity: string; priority: string; rootCause: string; fixes: string[]; }
-interface FlakyResult { flaky: string[]; counts: { flaky: number; failing: number; total: number }; summary?: string; }
-interface BuildSummary { runId: string; tests: Record<string, string>; }
-function hasApiKey(): boolean { return false; }
-async function analyzeFailure(_input: unknown): Promise<RcaVerdict> { return { severity: 'unknown', priority: 'low', rootCause: 'AI agent not implemented', fixes: [] }; }
-async function analyzeFlaky(_prev: BuildSummary, _curr: BuildSummary, _hasKey: boolean): Promise<FlakyResult> { return { flaky: [], counts: { flaky: 0, failing: 0, total: 0 } }; }
+import { analyzeFailure, type RcaVerdict } from '../ai/agents/rcaAgent';
+import { analyzeFlaky, type BuildSummary, type FlakyResult } from '../ai/agents/flakyAnalyzer';
+import { hasApiKey } from '../ai/config/providers';
 
 export interface StepData {
     title: string;

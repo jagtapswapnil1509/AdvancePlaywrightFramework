@@ -27,7 +27,9 @@ AdvancePlaywrightFramework/
 │   │   ├── Login/
 │   │   │   └── login.spec.ts     # Login flow test (valid credentials, @p0)
 │   │   └── End2End/
-│   │       └── e2e_checkout.spec.ts  # Full checkout flow (cart → checkout → complete)
+│   │       ├── e2e_checkout.spec.ts        # Full checkout flow (cart → checkout → complete)
+│   │       ├── e2e-checkout_new_fixture.spec.ts  # Fixture-driven checkout example
+│   │       └── e2e-checkout-env.spec.ts    # Checkout flow driven entirely by .env
 │   │
 │   ├── utils/                    # Shared utilities
 │   │   ├── logger.ts             # Winston logger — console + file, scoped child loggers
@@ -36,14 +38,28 @@ AdvancePlaywrightFramework/
 │   │   ├── visualStep.ts         # Screenshot-capturing step wrapper (opt-in via env)
 │   │   └── CustomReporter.ts     # TTA custom HTML reporter — live refresh, tabs, filters, history
 │   │
+│   ├── ai/                       # AI agent stubs used by the custom reporter
+│   │   ├── agents/
+│   │   │   ├── rcaAgent.ts       # Root-cause analysis stub (LLM not wired)
+│   │   │   └── flakyAnalyzer.ts  # Deterministic flaky-test diff
+│   │   └── config/
+│   │       └── providers.ts      # LLM provider stub (hasApiKey)
 │   ├── api/                      # API test helpers (future)
 │   ├── config/                   # Environment-driven config
+│   │   ├── env.ts                # dotenv loader + requireEnv / envOr / assertEnv
 │   │   └── credentials.ts        # Login credentials resolved from env vars (with defaults)
 │   ├── fixtures/                 # Playwright test fixtures
 │   │   └── test-base.ts          # Custom `test` pre-wired with all Page Objects
 │   └── testdata/                 # Static test data
 │       └── logintestdata.json    # Standard + edge-case users for the TTACart demo
 │
+├── .claude/                      # Claude Code skills + ship command (adapted to this repo)
+├── .github/
+│   ├── workflows/playwright.yml  # CI: seed .env, run headed via xvfb, upload report
+│   └── copilot-instructions.md   # Copilot skill/rules reference
+├── learnings/                    # Feature + wiring writeups
+├── CLAUDE.md                     # Claude Code project guidance
+├── .env.example                  # Documented env vars (copy to .env for env-driven spec)
 ├── tta-report/                   # Generated TTA custom reports (auto-created)
 ├── logs/                         # Winston log output — combined.log
 └── reports/                      # Build snapshots for flaky analysis
@@ -103,6 +119,28 @@ STANDARD_USER=my_user TTA_SECRET=my_secret npx playwright test
 ```
 
 The resolved values live in `src/config/credentials.ts`; the full user set (including `locked_out_user`, `problem_user`, `performance_glitch_user`, `error_user`, and `visual_user`) is defined in `src/testdata/logintestdata.json`.
+
+### Environment-driven spec
+
+The spec `src/tests/End2End/e2e-checkout-env.spec.ts` reads its entire flow from `.env` via `src/config/env.ts` (`requireEnv` / `envOr` / `assertEnv`). Required and optional keys:
+
+| Env var | Required | Purpose |
+|---|---|---|
+| `STANDARD_USER` | yes | login username |
+| `TTA_SECRET` | yes | login password |
+| `CHECKOUT_ITEM_ID` | yes | product to add to cart |
+| `CHECKOUT_FIRST_NAME` | no (falls back to Faker) | guest first name |
+| `CHECKOUT_LAST_NAME` | no (falls back to Faker) | guest last name |
+| `CHECKOUT_POSTAL_CODE` | no (falls back to Faker) | guest postal code |
+
+Copy `.env.example` to `.env` to run it:
+
+```bash
+cp .env.example .env
+npx playwright test src/tests/End2End/e2e-checkout-env.spec.ts
+```
+
+The other specs do **not** read `.env`; this env setup is scoped to the env-driven spec only.
 
 ### Logging
 
@@ -238,6 +276,9 @@ npx playwright test src/tests/Login/login.spec.ts --headed
 # Full end-to-end checkout flow, headed
 npx playwright test src/tests/End2End/e2e_checkout.spec.ts --headed
 
+# Env-driven checkout flow (reads .env)
+npx playwright test src/tests/End2End/e2e-checkout-env.spec.ts
+
 # Debug mode (step through)
 npx playwright test --debug
 
@@ -247,6 +288,16 @@ LOG_LEVEL=debug npx playwright test
 # CI mode
 CI=true npx playwright test
 ```
+
+---
+
+## 🚦 Continuous Integration
+
+GitHub Actions runs the suite on push and pull request to `main`/`master` via `.github/workflows/playwright.yml`.
+
+The workflow installs dependencies and browsers, seeds `.env` from `.env.example`, then runs the suite headed under `xvfb-run` (since `headless: false`). It uploads `playwright-report/` as an artifact (30-day retention).
+
+The seed step is load-bearing: `.env` is gitignored, so the runner has none. Without it, the env-driven spec throws at collection because its required keys (`STANDARD_USER`, `TTA_SECRET`, `CHECKOUT_ITEM_ID`) are missing.
 
 ---
 

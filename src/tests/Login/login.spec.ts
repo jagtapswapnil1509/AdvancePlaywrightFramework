@@ -1,4 +1,4 @@
-import {test , expect} from '@playwright/test';
+import { test } from '@playwright/test';
 import { LoginPage } from '@pages/LoginPage';
 import { createLogger } from '@utils/logger';
 
@@ -15,7 +15,7 @@ test.describe('TTA Cart - login',() =>{
         });
     });
 
-    test('login with valid credentials @p0',async ({page})=>{
+    test('login with valid credentials @p0',async ()=>{
 
         await test.step('Login as standard user',async()=>{
             log.info('Loggin in as standard user');
@@ -24,7 +24,7 @@ test.describe('TTA Cart - login',() =>{
 
         await test.step('verify login form no longer show',async ()=>{
             log.info('asserting login form is hidden after login');
-            await expect(page.locator('[data-test="login-button"]')).toBeHidden();
+            await loginPage.waitForLoginButtonHidden();
         });
 
     });

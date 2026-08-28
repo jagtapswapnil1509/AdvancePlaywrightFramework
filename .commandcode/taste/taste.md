@@ -1,6 +1,14 @@
 - Prefers commenting out code that depends on missing/unresolved modules (with inline stubs if needed) rather than creating separate placeholder module files just to satisfy the compiler. Confidence: 0.6
 - Prefers detailed, flow-based architectural explanations that trace through each file's role and interconnections rather than brief summaries — explicitly asks for "each file, what its reference is, and how it is going to be used." Confidence: 0.7
-- Expects completed fixes to be committed and pushed to the remote repository (git) rather than left as uncommitted or unpushed edits — explicitly asks to "commit to push the code into my repository" and "do all code commit and push the code into main repository." Confidence: 0.9
+- Expects completed fixes to be committed and pushed to the remote repository (git) rather than left as uncommitted or unpushed edits — explicitly asks to "commit to push the code into my repository" and "do all code commit and push the code into main repository" — and now "do the code commit and push the code into the main repository." Confidence: 0.95
 - Prefers technical documentation/answers to include concrete, runnable examples (e.g., "give me all the levels it supports, with proper examples if possible"). Confidence: 0.6
 - Names knowledge-base documentation files with a "KB" prefix (e.g., "KBlogger.md"). Confidence: 0.5
 - Expects the parent README to be updated to reference newly added documentation files (e.g., linking KBlogger.md from the README's Logging section). Confidence: 0.6
+- Keeps the parent README in sync with code changes — expects project structure, configuration, architecture, and path-alias sections to be updated (not just documentation links) before committing/pushing. Confidence: 0.7
+- Excludes generated artifacts (logs, reports, tta-report, video, run JSON) and empty untracked files from commits, staging only source code and docs. Confidence: 0.7
+- Adds a "Co-authored-by" trailer crediting the AI agent in git commit messages. Confidence: 0.7
+- Uses `git push origin master` (branch named `master`, not `main`). Confidence: 0.6
+- When updating the framework from an upstream reference repo, wants an explicit delta list (new files / changed / identical) shared first before any changes are applied. Confidence: 0.7
+- When porting changes from an upstream repo, prefers adapting them to the local layout and naming conventions (e.g., keep existing local test directory names) rather than adopting the upstream's naming/layout. Confidence: 0.6
+- When syncing from a reference repo, prefers adopting the full feature set (functional code plus docs, CI, and tooling config) rather than only functional changes. Confidence: 0.5
+- Prefers reusing existing code/config files as-is rather than rewriting or replacing them when adding features — e.g., pointed to the already-present credentials.ts and said "utilize the same" instead of swapping in the upstream version. Confidence: 0.6

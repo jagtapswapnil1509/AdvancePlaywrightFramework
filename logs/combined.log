@@ -53,3 +53,62 @@
 2026-08-18 21:35:11 [info] [login.spec] Loggin in as standard user
 2026-08-18 21:35:11 [info] [LoginPage] loginAs standard_user
 2026-08-18 21:35:11 [info] [login.spec] asserting login form is hidden after login
+2026-08-27 15:46:12 [info] [e2e-checkout] Step 1: logging in as standard_user
+2026-08-27 15:46:12 [info] [LoginPage] Open Login Page
+2026-08-27 15:46:13 [info] [LoginPage] loginAs standard_user
+2026-08-27 15:46:13 [info] [e2e-checkout] Step 2: navigating to the inventory page
+2026-08-27 15:46:13 [info] [e2e-checkout] Step 3: adding item "test-allthethings-tshirt-red" to the cart
+2026-08-27 15:46:13 [info] [e2e-checkout] Step 4: opening the cart and verifying one row
+2026-08-27 15:46:14 [info] [e2e-checkout] Step 5a: filling guest details for Victoria Ankunding
+2026-08-27 15:46:14 [info] [e2e-checkout] Step 5b: reviewing the overview and finishing the order
+2026-08-27 15:46:15 [info] [e2e-checkout] Step 6: asserting the order is complete
+2026-08-28 16:48:49 [info] [e2e-checkout] Step 1: logging in as standard_user
+2026-08-28 16:48:49 [info] [LoginPage] Open Login Page
+2026-08-28 16:48:51 [info] [e2e-checkout-env] Step 1: logging in as standard_user (from .env)
+2026-08-28 16:48:51 [info] [LoginPage] Open Login Page
+2026-08-28 16:48:51 [info] [LoginPage] loginAs standard_user
+2026-08-28 16:48:51 [info] [LoginPage] Open Login Page
+2026-08-28 16:48:52 [info] [LoginPage] Open Login Page
+2026-08-28 16:48:52 [info] [LoginPage] loginAs standard_user
+2026-08-28 16:48:52 [info] [e2e-checkout] Step 2: navigating to the inventory page
+2026-08-28 16:48:53 [info] [e2e-checkout-env] Env config: item="test-allthethings-tshirt-red", customer="Pramod Dutta", postalCode="560001"
+2026-08-28 16:48:53 [info] [e2e-checkout-env] Step 2: navigating to the inventory page
+2026-08-28 16:48:53 [info] [LoginPage] loginAs standard_user
+2026-08-28 16:48:53 [info] [e2e-checkout] Step 3: adding item "test-allthethings-tshirt-red" to the cart
+2026-08-28 16:48:53 [info] [LoginPage] loginAs locked_out_user
+2026-08-28 16:48:53 [info] [e2e-checkout] Step 4: opening the cart and verifying one row
+2026-08-28 16:48:53 [info] [e2e-checkout-env] Step 3: adding item "test-allthethings-tshirt-red" to the cart
+2026-08-28 16:48:53 [info] [e2e-checkout-env] Step 4: opening the cart and verifying one row
+2026-08-28 16:48:54 [info] [e2e-checkout-new-fixture] Invalid login fixture verified for locked_out_user
+2026-08-28 16:48:54 [info] [e2e-checkout] Step 5a: filling guest details for Ernesto Breitenberg-Corwin
+2026-08-28 16:48:54 [info] [e2e-checkout-env] Step 5a: filling guest details for Pramod Dutta
+2026-08-28 16:48:54 [info] [e2e-checkout-new-fixture] Fixture selected item "test-allthethings-tshirt-red"
+2026-08-28 16:48:56 [info] [e2e-checkout-env] Step 5b: reviewing the overview and finishing the order
+2026-08-28 16:48:56 [info] [e2e-checkout] Step 5b: reviewing the overview and finishing the order
+2026-08-28 16:48:56 [info] [e2e-checkout-env] Step 6: asserting the order is complete
+2026-08-28 16:48:57 [info] [e2e-checkout] Step 6: asserting the order is complete
+2026-08-28 16:48:57 [info] [login.spec] Opening the login page
+2026-08-28 16:48:57 [info] [LoginPage] Open Login Page
+2026-08-28 16:48:58 [info] [login.spec] Loggin in as standard user
+2026-08-28 16:48:58 [info] [LoginPage] loginAs standard_user
+2026-08-28 16:48:59 [info] [login.spec] asserting login form is hidden after login
+2026-08-28 16:49:13 [info] [e2e-checkout-env] Step 1: logging in as standard_user (from .env)
+2026-08-28 16:49:13 [info] [LoginPage] Open Login Page
+2026-08-28 16:49:14 [info] [LoginPage] loginAs standard_user
+2026-08-28 16:49:15 [info] [e2e-checkout-env] Env config: item="tta-practice-backpack", customer="EnvProof Dutta", postalCode="560001"
+2026-08-28 16:49:15 [info] [e2e-checkout-env] Step 2: navigating to the inventory page
+2026-08-28 16:49:15 [info] [e2e-checkout-env] Step 3: adding item "tta-practice-backpack" to the cart
+2026-08-28 16:49:15 [info] [e2e-checkout-env] Step 4: opening the cart and verifying one row
+2026-08-28 16:49:16 [info] [e2e-checkout-env] Step 5a: filling guest details for EnvProof Dutta
+2026-08-28 16:49:17 [info] [e2e-checkout-env] Step 5b: reviewing the overview and finishing the order
+2026-08-28 16:49:17 [info] [e2e-checkout-env] Step 6: asserting the order is complete
+2026-08-28 16:49:46 [info] [e2e-checkout-env] Step 1: logging in as standard_user (from .env)
+2026-08-28 16:49:46 [info] [LoginPage] Open Login Page
+2026-08-28 16:49:47 [info] [LoginPage] loginAs standard_user
+2026-08-28 16:49:47 [info] [e2e-checkout-env] Env config: item="test-allthethings-tshirt-red", customer="Pramod Dutta", postalCode="560001"
+2026-08-28 16:49:47 [info] [e2e-checkout-env] Step 2: navigating to the inventory page
+2026-08-28 16:49:47 [info] [e2e-checkout-env] Step 3: adding item "test-allthethings-tshirt-red" to the cart
+2026-08-28 16:49:47 [info] [e2e-checkout-env] Step 4: opening the cart and verifying one row
+2026-08-28 16:49:48 [info] [e2e-checkout-env] Step 5a: filling guest details for Pramod Dutta
+2026-08-28 16:49:48 [info] [e2e-checkout-env] Step 5b: reviewing the overview and finishing the order
+2026-08-28 16:49:48 [info] [e2e-checkout-env] Step 6: asserting the order is complete

@@ -44,7 +44,12 @@ AdvancePlaywrightFramework/
 │   │   │   └── flakyAnalyzer.ts  # Deterministic flaky-test diff
 │   │   └── config/
 │   │       └── providers.ts      # LLM provider stub (hasApiKey)
-│   ├── api/                      # API test helpers (future)
+│   ├── api/                      # API test specs (run via the `api` project)
+│   │   ├── 01_restfulbooker_raw/              # Raw request fixture specs (no helper abstraction)
+│   │   ├── 02_restfulbooker_apiHelper/        # API client helper classes
+│   │   ├── 03_restfulbooker_fixture_e2e_api/  # Fixture-driven E2E API specs
+│   │   ├── 04_jsonpath_plus/                  # JSONPath query examples
+│   │   └── 05_ajv_json_schema/                # ajv + ajv-formats schema validation
 │   ├── config/                   # Environment-driven config
 │   │   ├── env.ts                # dotenv loader + requireEnv / envOr / assertEnv
 │   │   └── credentials.ts        # Login credentials resolved from env vars (with defaults)
@@ -287,6 +292,9 @@ LOG_LEVEL=debug npx playwright test
 
 # CI mode
 CI=true npx playwright test
+
+# API specs (via the `api` project, baseURL resolves to restful-booker)
+npx playwright test --project=api
 ```
 
 ---

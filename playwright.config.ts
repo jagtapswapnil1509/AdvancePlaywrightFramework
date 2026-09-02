@@ -69,6 +69,15 @@ export default defineConfig({
         ...devices['Desktop Chrome'],
         viewport: { width: 1920, height: 1080 },
       },
+    },
+    {
+      name: 'api',
+      testDir: './src/api',
+      use: {
+        ...devices['Desktop Chrome'],
+        headless: true,
+        baseURL: process.env.API_BASE_URL || 'https://restful-booker.herokuapp.com',
+      },
     }
 
     // {

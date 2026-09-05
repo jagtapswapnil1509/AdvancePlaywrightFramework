@@ -36,6 +36,7 @@ AdvancePlaywrightFramework/
 │   │   ├── UtilElementLocator.ts # Playwright action wrapper — click, fill, getText with logging
 │   │   ├── DataGenerator.ts      # Faker.js data — credentials, checkout customers, profiles
 │   │   ├── visualStep.ts         # Screenshot-capturing step wrapper (opt-in via env)
+│   │   ├── APIHelper.ts          # Generic HTTP client stub — GET, POST, PUT, PATCH, DELETE
 │   │   └── CustomReporter.ts     # TTA custom HTML reporter — live refresh, tabs, filters, history
 │   │
 │   ├── ai/                       # AI agent stubs used by the custom reporter
@@ -46,6 +47,11 @@ AdvancePlaywrightFramework/
 │   │       └── providers.ts      # LLM provider stub (hasApiKey)
 │   ├── api/                      # API test specs (run via the `api` project)
 │   │   ├── 01_restfulbooker_raw/              # Raw request fixture specs (no helper abstraction)
+│   │   │   ├── 01_Basic_Ping.spec.ts           # Ping request (GET /ping)
+│   │   │   ├── 02_Post_Operation.spec.ts       # Create booking (POST /booking)
+│   │   │   ├── 03_newContext_API.spec.ts       # Isolated headers via request.newContext
+│   │   │   ├── 04_put_operation.spec.ts        # Update booking (auth + create + PUT)
+│   │   │   └── 05_curd.spec.ts                 # Serial CRUD flow (token → create → update)
 │   │   ├── 02_restfulbooker_apiHelper/        # API client helper classes
 │   │   ├── 03_restfulbooker_fixture_e2e_api/  # Fixture-driven E2E API specs
 │   │   ├── 04_jsonpath_plus/                  # JSONPath query examples
@@ -59,9 +65,15 @@ AdvancePlaywrightFramework/
 │       └── logintestdata.json    # Standard + edge-case users for the TTACart demo
 │
 ├── .claude/                      # Claude Code skills + ship command (adapted to this repo)
+├── .commandcode/                 # Command Code project config + slash commands
+│   └── commands/
+│       └── gogo.md               # /gogo — update README, commit, and push to master
 ├── .github/
 │   ├── workflows/playwright.yml  # CI: seed .env, run headed via xvfb, upload report
 │   └── copilot-instructions.md   # Copilot skill/rules reference
+├── docs/                         # Supporting docs + collection files
+│   └── postman-api-collection/
+│       └── restful-booker-API.postman_collection.json
 ├── learnings/                    # Feature + wiring writeups
 ├── CLAUDE.md                     # Claude Code project guidance
 ├── .env.example                  # Documented env vars (copy to .env for env-driven spec)
@@ -90,6 +102,14 @@ npx playwright test src/tests/Login/login.spec.ts --headed
 # Run with a different environment
 TTA_ENV=stg npx playwright test
 ```
+
+### Command Code slash commands
+
+| Command | What it does |
+|---|---|
+| `/gogo` | Update the parent `README.md`, commit the latest source/docs changes, and push to `master` |
+
+A Postman collection for the Restful Booker API lives at `docs/postman-api-collection/restful-booker-API.postman_collection.json`.
 
 ---
 

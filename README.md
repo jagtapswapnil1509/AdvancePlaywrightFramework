@@ -26,17 +26,39 @@ AdvancePlaywrightFramework/
 │   ├── tests/                    # Test specs
 │   │   ├── Login/
 │   │   │   └── login.spec.ts     # Login flow test (valid credentials, @p0)
-│   │   └── End2End/
-│   │       ├── e2e_checkout.spec.ts        # Full checkout flow (cart → checkout → complete)
-│   │       ├── e2e-checkout_new_fixture.spec.ts  # Fixture-driven checkout example
-│   │       └── e2e-checkout-env.spec.ts    # Checkout flow driven entirely by .env
+│   │   ├── End2End/
+│   │   │   ├── e2e_checkout.spec.ts        # Full checkout flow (cart → checkout → complete)
+│   │   │   ├── e2e-checkout_new_fixture.spec.ts  # Fixture-driven checkout example
+│   │   │   └── e2e-checkout-env.spec.ts    # Checkout flow driven entirely by .env
+│   │   └── APItests/             # Restful Booker API specs (numbered learning levels)
+│   │       ├── 01_restfulbooker_raw/             # Raw `request` fixture specs (no helper abstraction)
+│   │       │   ├── 01_Basic_Ping.spec.ts           # Ping request (GET /ping)
+│   │       │   ├── 02_Post_Operation.spec.ts       # Create booking (POST /booking)
+│   │       │   ├── 03_newContext_API.spec.ts       # Isolated headers via request.newContext
+│   │       │   ├── 04_put_operation.spec.ts        # Update booking (auth + create + PUT)
+│   │       │   └── 05_curd.spec.ts                 # Serial CRUD flow (token → create → update)
+│   │       ├── 02_restfulbooker_apiHelper/       # ApiHelper class-based specs
+│   │       │   ├── create-booking.spec.ts          # POST /booking via ApiHelper
+│   │       │   └── update-booking.spec.ts          # PUT /booking/{id} with Cookie token
+│   │       ├── 03_restfulbooker_fixture_e2e_api/ # BookingApi + fixture-driven E2E
+│   │       │   ├── booking-crud.e2e.spec.ts        # Full lifecycle: create → update → delete
+│   │       │   ├── booking-crud-end-to-end.ponytail.spec.ts # Managed-token (auto re-auth) variant
+│   │       │   └── booking-negative.spec.ts        # 404/500/403 negative paths
+│   │       ├── 04_jsonpath_plus/                 # JSONPath query examples
+│   │       │   ├── jsonpath-queries.e2e.spec.ts    # Live JSONPath assertions
+│   │       │   ├── jsonpath-cheatsheet.md          # JSONPath reference
+│   │       │   └── store.json                      # Sample document for JSONPath
+│   │       └── 05_ajv_json_schema/               # ajv + ajv-formats schema validation
+│   │
+│   ├── api/                      # API service layer
+│   │   └── BookingAPI.ts         # BookingApi — typed Restful Booker client (auth + CRUD)
 │   │
 │   ├── utils/                    # Shared utilities
 │   │   ├── logger.ts             # Winston logger — console + file, scoped child loggers
 │   │   ├── UtilElementLocator.ts # Playwright action wrapper — click, fill, getText with logging
 │   │   ├── DataGenerator.ts      # Faker.js data — credentials, checkout customers, profiles
 │   │   ├── visualStep.ts         # Screenshot-capturing step wrapper (opt-in via env)
-│   │   ├── APIHelper.ts          # Generic HTTP client stub — GET, POST, PUT, PATCH, DELETE
+│   │   ├── APIHelper.ts          # Generic HTTP client — GET/POST/PUT/PATCH/DELETE + retry + JSON parsing
 │   │   └── CustomReporter.ts     # TTA custom HTML reporter — live refresh, tabs, filters, history
 │   │
 │   ├── ai/                       # AI agent stubs used by the custom reporter
@@ -45,24 +67,15 @@ AdvancePlaywrightFramework/
 │   │   │   └── flakyAnalyzer.ts  # Deterministic flaky-test diff
 │   │   └── config/
 │   │       └── providers.ts      # LLM provider stub (hasApiKey)
-│   ├── api/                      # API test specs (run via the `api` project)
-│   │   ├── 01_restfulbooker_raw/              # Raw request fixture specs (no helper abstraction)
-│   │   │   ├── 01_Basic_Ping.spec.ts           # Ping request (GET /ping)
-│   │   │   ├── 02_Post_Operation.spec.ts       # Create booking (POST /booking)
-│   │   │   ├── 03_newContext_API.spec.ts       # Isolated headers via request.newContext
-│   │   │   ├── 04_put_operation.spec.ts        # Update booking (auth + create + PUT)
-│   │   │   └── 05_curd.spec.ts                 # Serial CRUD flow (token → create → update)
-│   │   ├── 02_restfulbooker_apiHelper/        # API client helper classes
-│   │   ├── 03_restfulbooker_fixture_e2e_api/  # Fixture-driven E2E API specs
-│   │   ├── 04_jsonpath_plus/                  # JSONPath query examples
-│   │   └── 05_ajv_json_schema/                # ajv + ajv-formats schema validation
 │   ├── config/                   # Environment-driven config
 │   │   ├── env.ts                # dotenv loader + requireEnv / envOr / assertEnv
 │   │   └── credentials.ts        # Login credentials resolved from env vars (with defaults)
 │   ├── fixtures/                 # Playwright test fixtures
-│   │   └── test-base.ts          # Custom `test` pre-wired with all Page Objects
-│   └── testdata/                 # Static test data
-│       └── logintestdata.json    # Standard + edge-case users for the TTACart demo
+│   │   ├── test-base.ts          # Custom `test` pre-wired with all Page Objects
+│   │   └── booker.fixture.ts     # API fixtures — `bookingApi` + `bookerToken`
+│   └── testdata/                 # Static + generated test data
+│       ├── logintestdata.json    # Standard + edge-case users for the TTACart demo
+│       └── booking.data.ts       # Faker booking builders + pinned dates for JSONPath
 │
 ├── .claude/                      # Claude Code skills + ship command (adapted to this repo)
 ├── .commandcode/                 # Command Code project config + slash commands
@@ -242,6 +255,16 @@ await visualStep(page, 'Add one item to the cart', async () => {
 });
 ```
 
+### API layer
+
+The API side mirrors the UI's three-tier layering. `@utils/APIHelper` is a generic HTTP client (`get` / `post` / `put` / `patch` / `delete`, plus `callApiWithRetry`, `parseJsonResponse`, and `isSuccess` / `isFailureClient`). On top of it sits `@api/BookingAPI` (`BookingApi`), a typed Restful Booker client that:
+
+- Wraps `/auth`, `/booking`, and `/booking/{id}` with typed interfaces (`Booking`, `CreateBookingResponse`, `BookingFilters`).
+- Manages the auth token — the first authenticated call mints one, and a mutating call auto re-auths and retries once on `403` (restful-booker answers a bad/expired token with `403`, never `401`).
+- Exposes raw `*Response()` methods (`getBookingResponse`, `createBookingResponse`, `updateBookingResponse`) so negative tests assert exact statuses (`404` / `500` / `403`) instead of catching a thrown error.
+
+`@fixtures/booker.fixture` provides `bookingApi` (a ready-made `BookingApi` built on Playwright's `request`) and `bookerToken` (a token minted via `POST /auth`). Test payloads are built by `@testdata/booking.data` (`buildBooking` / `buildBookingFromGenerator`), which centralize Faker-generated fields and a pinned check-in date used by the JSONPath specs.
+
 ### Logging preserves context
 
 Every log line carries a `[scope]` tag so you know exactly where it came from:
@@ -263,6 +286,7 @@ import { createLogger } from '@utils/logger';
 import { test } from '@fixtures/test-base';
 import { credentials } from '@config/credentials';
 import loginTestData from '@testdata/logintestdata.json';
+import { BookingApi } from '@api/BookingAPI';
 ```
 
 ---
@@ -313,8 +337,8 @@ LOG_LEVEL=debug npx playwright test
 # CI mode
 CI=true npx playwright test
 
-# API specs (via the `api` project, baseURL resolves to restful-booker)
-npx playwright test --project=api
+# API specs (level-by-level under src/tests/APItests/, baseURL resolves to restful-booker)
+npx playwright test src/tests/APItests/
 ```
 
 ---
